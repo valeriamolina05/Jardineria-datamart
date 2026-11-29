@@ -1,0 +1,25 @@
+﻿control,esperado,obtenido,resultado
+"Atributos nulos o vacios en dim_producto (nombre, categoria, proveedor)",0,0,OK
+Cantidad o precio no positivos,0,0,OK
+Clientes duplicados en dim_cliente (nombre + telefono + ciudad),0,0,OK
+Entrega anterior al pedido,0,0,OK
+Entrega informada en pedido no entregado,0,0,OK
+Etapas del etl_log con resultado ERROR,0,0,OK
+Filas dim_cliente = clientes sin duplicados,35,35,OK
+Filas dim_empleado = empleados del origen,31,31,OK
+Filas dim_producto = productos del origen,276,276,OK
+Filas fact_pagos = pagos del origen,26,26,OK
+Filas fact_ventas = lineas de pedido sin duplicados,317,317,OK
+Importe pagos = origen,197940.0,197940.0,OK
+Importe ventas = origen menos duplicados eliminados,217038.0,217038.0,OK
+Paises no estandarizados en dim_cliente,0,0,OK
+Pedidos distintos en fact_ventas = pedidos con detalle en origen,102,102,OK
+Retraso calculado con fechas invalidas,0,0,OK
+Unidades vendidas = origen menos duplicados,8530,8530,OK
+fact_pagos sin dimension,0,0,OK
+fact_ventas sin dim_cliente,0,0,OK
+fact_ventas sin dim_empleado,0,0,OK
+fact_ventas sin dim_producto,0,0,OK
+fact_ventas sin dim_tiempo (pedido o entrega),0,0,OK
+importe_venta <> cantidad * precio_unidad,0,0,OK
+margen_bruto <> importe - costo,0,0,OK

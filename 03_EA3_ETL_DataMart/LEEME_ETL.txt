@@ -1,0 +1,15 @@
+PROYECTO ETL JARDINERIA  (Origen -> Staging -> Data Mart)   Motor: SQL Server 2017+
+==========================================================================
+Orden de ejecucion (SSMS o Azure Data Studio; abrir cada script en UTF-8):
+  01_Origen_CreacionJardineria.sql   crea y puebla la BD jardineria (script original)
+  00_Verificacion_Entorno.sql        verifica bases, volumen e integridad del origen
+  02_Crear_Staging.sql               crea Staging_Jardineria (stg_*, etl_log, dq_incidencias)
+  03_Extraccion_Staging.sql          ETAPA 1 - extraccion y conciliacion
+  04_Transformacion_Staging.sql      ETAPA 2 - limpieza, normalizacion, enriquecimiento (trf_*)
+  05_Crear_DataMart.sql              crea DM_Jardineria (modelo estrella)
+  06_Carga_DataMart.sql              ETAPA 3 - carga de dimensiones y hechos
+  07_Consultas_Analiticas.sql        17 consultas de negocio (Q01 = producto mas vendido)
+  08_Validaciones.sql                24 controles; todos deben dar OK
+  09_Backup_Bases.sql                genera los .bak (ver backup/LEEME_BACKUP.txt)
+Los scripts 02-06 y 08 son re-ejecutables. Informe: Informe_ETL_Jardineria.pdf
+resultados/ contiene los resultados de las consultas obtenidos al validar el proceso.

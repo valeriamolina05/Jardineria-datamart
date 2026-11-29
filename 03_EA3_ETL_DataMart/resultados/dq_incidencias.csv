@@ -1,0 +1,212 @@
+﻿regla,tabla,id_registro,descripcion,accion
+DQ01,cliente,11,"Cliente duplicado de id 5 (mismo nombre, telefono y ciudad)",Se consolida en el cliente canonico; pedidos y pagos se reasignan
+DQ02,detalle_pedido,317,"Linea de detalle duplicada exacta (pedido 101, producto 87)",Se elimina la fila repetida (se conserva la primera)
+DQ03,pedido,24,Pedido en estado Entregado sin fecha de entrega,fecha_entrega queda NULL e ind_fechas_validas = 0
+DQ03,pedido,64,Pedido en estado Entregado sin fecha de entrega,fecha_entrega queda NULL e ind_fechas_validas = 0
+DQ03,pedido,75,Pedido en estado Entregado sin fecha de entrega,fecha_entrega queda NULL e ind_fechas_validas = 0
+DQ04,pedido,42,fecha_esperada anterior a fecha_pedido,ind_fechas_validas = 0; no se calcula retraso
+DQ04,pedido,43,fecha_esperada anterior a fecha_pedido,ind_fechas_validas = 0; no se calcula retraso
+DQ04,pedido,44,fecha_esperada anterior a fecha_pedido,ind_fechas_validas = 0; no se calcula retraso
+DQ04,pedido,77,fecha_esperada anterior a fecha_pedido,ind_fechas_validas = 0; no se calcula retraso
+DQ05,pedido,42,fecha_entrega anterior a fecha_pedido,fecha_entrega se anula (NULL); ind_fechas_validas = 0
+DQ05,pedido,44,fecha_entrega anterior a fecha_pedido,fecha_entrega se anula (NULL); ind_fechas_validas = 0
+DQ06,pedido,18,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,26,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,28,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,36,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,37,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,40,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,41,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,43,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,90,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,93,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,99,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,100,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,102,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,110,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,113,fecha_entrega informada en pedido con estado Pendiente,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ06,pedido,115,fecha_entrega informada en pedido con estado Rechazado,fecha_entrega se anula (NULL): el pedido no fue entregado
+DQ07,cliente,31,Texto con caracteres corruptos de codificacion,"Corregido con REPLACE (Ã§, Ã¨, Âª, Ã“)"
+DQ07,producto,32,Texto con caracteres corruptos de codificacion,"Corregido con REPLACE (Ã§, Ã¨, Âª, Ã“)"
+DQ07,producto,168,Texto con caracteres corruptos de codificacion,"Corregido con REPLACE (Ã§, Ã¨, Âª, Ã“)"
+DQ08,cliente,1,Pais con nombre no estandar: USA,Estandarizado a Estados Unidos
+DQ08,cliente,2,Pais con nombre no estandar: USA,Estandarizado a Estados Unidos
+DQ08,cliente,3,Pais con nombre no estandar: USA,Estandarizado a Estados Unidos
+DQ08,cliente,4,Pais con nombre no estandar: USA,Estandarizado a Estados Unidos
+DQ08,cliente,5,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,6,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,7,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,8,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,9,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,10,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,11,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,12,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,13,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,14,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,15,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,16,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,17,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,18,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,19,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,20,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,21,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,22,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,23,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,24,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,25,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,26,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,27,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,28,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,29,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,30,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,31,Pais con nombre no estandar: France,Estandarizado a Francia
+DQ08,cliente,32,Pais con nombre no estandar: France,Estandarizado a Francia
+DQ08,cliente,34,Pais con nombre no estandar: Spain,Estandarizado a España
+DQ08,cliente,35,Pais con nombre no estandar: United Kingdom,Estandarizado a Reino Unido
+DQ08,oficina,2,Pais con nombre no estandar: EEUU,Estandarizado a Estados Unidos
+DQ08,oficina,3,Pais con nombre no estandar: Inglaterra,Estandarizado a Reino Unido
+DQ08,oficina,6,Pais con nombre no estandar: EEUU,Estandarizado a Estados Unidos
+DQ09,cliente,1,Region inconsistente o ausente: (vacia),Estandarizada a Sin región
+DQ09,cliente,2,Region inconsistente o ausente: Miami,Estandarizada a Florida
+DQ09,cliente,3,Region inconsistente o ausente: (vacia),Estandarizada a Sin región
+DQ09,cliente,4,Region inconsistente o ausente: (vacia),Estandarizada a Sin región
+DQ09,cliente,16,Region inconsistente o ausente: Barcelona,Estandarizada a Cataluña
+DQ09,cliente,18,Region inconsistente o ausente: Islas Canarias,Estandarizada a Canarias
+DQ09,cliente,22,Region inconsistente o ausente: Cadiz,Estandarizada a Andalucía
+DQ09,cliente,31,Region inconsistente o ausente: (vacia),Estandarizada a Sin región
+DQ09,cliente,32,Region inconsistente o ausente: (vacia),Estandarizada a Sin región
+DQ09,cliente,34,Region inconsistente o ausente: Fuenlabrada,Estandarizada a Madrid
+DQ09,oficina,1,Region inconsistente: Barcelona,Estandarizada a Cataluña
+DQ09,oficina,8,Region inconsistente: Castilla-LaMancha,Estandarizada a Castilla-La Mancha
+DQ10,producto,8,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,27,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,30,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,34,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,39,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,47,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,124,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,126,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,127,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,128,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,129,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,130,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,144,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,148,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,162,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,179,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,180,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,181,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,182,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,183,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,185,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,186,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,187,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,190,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,191,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,192,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,193,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,194,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,195,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,197,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,199,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,200,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,201,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,202,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,203,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,204,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,205,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,206,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,207,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,208,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,210,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,211,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,212,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,219,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,220,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,230,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ10,producto,276,Espacios sobrantes al inicio o final del texto,Eliminados con LTRIM/RTRIM
+DQ11,oficina,4,linea_direccion2 con cadena vacia en lugar de NULL,Se trata como dato ausente
+DQ11,oficina,5,linea_direccion2 con cadena vacia en lugar de NULL,Se trata como dato ausente
+DQ11,oficina,9,linea_direccion2 con cadena vacia en lugar de NULL,Se trata como dato ausente
+DQ11,producto,16,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,26,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,27,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,29,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,30,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,32,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,33,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,34,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,35,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,36,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,37,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,38,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,39,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,40,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,41,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,42,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,43,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,44,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,45,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,46,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,47,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,48,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,49,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,50,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,51,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,52,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,53,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,54,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,55,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,56,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,57,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,58,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,59,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,60,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,61,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,62,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,63,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,64,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,65,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,66,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,67,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,68,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,69,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,70,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,71,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,72,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,73,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,74,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,75,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,76,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,79,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,90,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,101,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,112,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,161,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,162,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,163,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,164,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,165,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,167,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,175,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ11,producto,260,dimensiones con cadena vacia,"Se reemplaza por ""No definido"""
+DQ12,detalle_pedido,38,Precio unitario 8 muy inferior al precio de lista 462 (producto 271),Se conserva la venta y se marca ind_precio_atipico = 1 (se excluye de margenes)
+DQ12,detalle_pedido,187,Precio unitario 9 muy inferior al precio de lista 32 (producto 117),Se conserva la venta y se marca ind_precio_atipico = 1 (se excluye de margenes)
+DQ12,detalle_pedido,194,Precio unitario 8 muy inferior al precio de lista 462 (producto 271),Se conserva la venta y se marca ind_precio_atipico = 1 (se excluye de margenes)
+DQ12,detalle_pedido,201,Precio unitario 9 muy inferior al precio de lista 32 (producto 117),Se conserva la venta y se marca ind_precio_atipico = 1 (se excluye de margenes)
+DQ12,detalle_pedido,255,Precio unitario 9 muy inferior al precio de lista 32 (producto 117),Se conserva la venta y se marca ind_precio_atipico = 1 (se excluye de margenes)
+DQ13,producto,135,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,139,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,140,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,141,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,142,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,145,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,147,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,149,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,150,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,157,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,221,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,222,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,225,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,232,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE
+DQ13,producto,252,"Nombre con caracter de escape sobrante (\"" en lugar de "")",Corregido con REPLACE

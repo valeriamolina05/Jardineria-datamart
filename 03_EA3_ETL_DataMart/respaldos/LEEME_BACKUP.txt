@@ -1,0 +1,9 @@
+RESPALDOS (BK) DE LAS BASES DE DATOS
+====================================
+Un archivo .bak solo puede generarlo SQL Server, por eso no viene incluido.
+Para obtenerlo:
+  1. Ejecute en orden los scripts 01 a 06 (y 08 para validar).
+  2. Abra backup/09_Backup_Bases.sql, ajuste la ruta @ruta (por defecto C:\Backup\Jardineria\)
+     y ejecutelo. Genera: jardineria.bak, Staging_Jardineria.bak y DM_Jardineria.bak.
+  3. Agregue los tres .bak a esta carpeta antes de comprimirla, si el docente los exige.
+El script incluye comandos RESTORE VERIFYONLY y RESTORE DATABASE (comentados).

@@ -1,0 +1,25 @@
+﻿etapa,tabla,filas_origen,filas_destino,resultado
+EXTRACCION,oficina,9,9,OK
+EXTRACCION,empleado,31,31,OK
+EXTRACCION,Categoria_producto,5,5,OK
+EXTRACCION,cliente,36,36,OK
+EXTRACCION,producto,276,276,OK
+EXTRACCION,pedido,115,115,OK
+EXTRACCION,detalle_pedido,318,318,OK
+EXTRACCION,pago,26,26,OK
+EXTRACCION,importe detalle_pedido (suma cantidad*precio),217738,217738,OK
+EXTRACCION,importe pago (suma total),197940,197940,OK
+TRANSFORMACION,oficina -> trf_oficina,9,9,OK
+TRANSFORMACION,empleado -> trf_empleado,31,31,OK
+TRANSFORMACION,cliente -> trf_cliente (todos los ids),36,36,OK
+TRANSFORMACION,producto -> trf_producto,276,276,OK
+TRANSFORMACION,pedido -> trf_pedido,115,115,OK
+TRANSFORMACION,detalle_pedido -> trf_detalle (menos duplicados DQ02),317,317,OK
+TRANSFORMACION,pago -> trf_pago,26,26,OK
+CARGA,dim_cliente,35,35,OK
+CARGA,dim_producto,276,276,OK
+CARGA,dim_empleado,31,31,OK
+CARGA,dim_estado_pedido,3,3,OK
+CARGA,dim_tiempo (1461 dias + miembro -1),1462,1462,OK
+CARGA,fact_ventas,317,317,OK
+CARGA,fact_pagos,26,26,OK
