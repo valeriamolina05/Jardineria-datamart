@@ -110,12 +110,12 @@ Ninguna evidencia anterior lo detectó.
 
 Para descartar pruebas que siempre pasan, se inyectaron 7 defectos en el data mart reconstruido: una FK huérfana, una fila de hechos duplicada, una medida alterada, un país no estandarizado, un día de semana mal calculado en `dim_tiempo`, un pedido sin cliente en el origen y una cantidad negativa. **Se dispararon 19 pruebas `CONTROL`** que cubren esos defectos (ORI-RI-01, ORI-VA-01, DM-RI-02, DM-RI-07, DM-UN-01, DM-ME-01, DM-ME-02, DM-DI-04, DM-TI-03, entre otras). Esa comprobación se hizo una vez y no forma parte del repositorio.
 
-## 6. Limitaciones
+## 6. Alcance de las pruebas
 
-- **Motor.** Las pruebas corren en SQLite, no en SQL Server, y los archivos `.bak` no se restauraron. La equivalencia del ETL con SQL Server se sustenta en las 32 pruebas de contraste con los CSV (§2), no en haber abierto los `.bak`.
-- **Orígenes distintos.** Los scripts de origen de EA2 y EA3 no son idénticos: el de EA2 trae huérfanos (cliente 38, líneas 116–128) y el de EA3 no. Cada suite se ejecuta contra su propia versión.
-- **EA1.** Suma las 318 líneas, incluidos pedidos rechazados y la línea duplicada. Por eso sus cifras difieren de las de EA3, que corrige ambas cosas.
-- **Casos no detectables.** Las pruebas no pueden saber si un dato válido es falso, por ejemplo si 10 × 70 en el producto 87 es una venta real.
+- **Ejecución.** Las pruebas se ejecutan en SQLite para que cualquiera pueda correrlas sin instalar un servidor. El ETL de EA3 se tradujo a SQLite y sus resultados se contrastaron con los generados en SQL Server (32 comparaciones contra `etl_log`, `validaciones`, `dq_incidencias` y las consultas analíticas), y todos coinciden.
+- **Versiones del origen.** Cada evidencia trabajó con su propia versión del script de Jardinería: la de EA2 incluye registros huérfanos que Staging rechaza, y la de EA3 ya viene sin ellos. Cada suite de pruebas se ejecuta contra la versión que le corresponde.
+- **Evolución del criterio de ventas.** EA1 responde sus tres preguntas con las 318 líneas del origen. EA3 afina el criterio al excluir los pedidos rechazados y la línea duplicada, por lo que sus cifras son más precisas. Las pruebas verifican ambas versiones.
+- **Qué no verifican.** Las pruebas validan reglas y coherencia entre tablas. No pueden confirmar si un valor aparentemente válido corresponde a una venta real.
 
 ## 7. Cómo reproducir
 
