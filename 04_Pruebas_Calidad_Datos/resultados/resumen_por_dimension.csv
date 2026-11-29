@@ -1,0 +1,19 @@
+﻿dimension,pruebas,OK,CORREGIDO,DETECTADO,HALLAZGO CONFIRMADO,OBSERVADO,FALLA
+Aditividad,3,3,0,0,0,0,0
+Completitud,16,12,0,1,0,3,0
+Conciliacion,35,35,0,0,0,0,0
+Conciliacion EA1,1,1,0,0,0,0,0
+Conciliacion EA3,2,2,0,0,0,0,0
+Consistencia,27,14,0,8,0,5,0
+Evidencia consultas Q*,7,7,0,0,0,0,0
+Evidencia dq_incidencias.csv,19,19,0,0,0,0,0
+Evidencia etl_log.csv,3,3,0,0,0,0,0
+Evidencia validaciones.csv,3,3,0,0,0,0,0
+Exactitud,8,8,0,0,0,0,0
+Fidelidad,2,2,0,0,0,0,0
+Integridad referencial,32,27,0,4,0,1,0
+Razonabilidad,10,4,0,1,0,5,0
+Respuesta EA1,10,10,0,0,0,0,0
+Trazabilidad,4,4,0,0,0,0,0
+Unicidad,22,12,4,4,2,0,0
+Validez,33,28,0,3,0,2,0

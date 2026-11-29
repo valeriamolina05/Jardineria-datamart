@@ -1,0 +1,238 @@
+﻿id,suite,dimension,descripcion,tipo,esperado,obtenido_antes_correccion,obtenido_despues_correccion,estado
+EA1-VO-01,EA1_MODELO_ESTRELLA,Conciliacion,fact_ventas EA1 = 318 lineas de detalle (Tabla 8),CONTROL,318,318,318,OK
+EA1-VO-02,EA1_MODELO_ESTRELLA,Conciliacion,dim_tiempo EA1 = 1.371 dias del 2006-01-17 al 2009-10-18 (Tabla 3),CONTROL,1371,1371,1371,OK
+EA1-VO-03,EA1_MODELO_ESTRELLA,Conciliacion,"dim_producto 276, dim_cliente 36, dim_empleado 31 (Tabla 3)",CONTROL,343,343,343,OK
+EA1-RI-01,EA1_MODELO_ESTRELLA,Integridad referencial,ninguna linea de ea1_fact_ventas queda sin sus 4 dimensiones,CONTROL,0,0,0,OK
+EA1-ME-01,EA1_MODELO_ESTRELLA,Exactitud,total_venta <> cantidad x precio_unidad,CONTROL,0,0,0,OK
+EA1-ME-02,EA1_MODELO_ESTRELLA,Conciliacion,total de ventas del modelo = suma bruta del origen (217.738),CONTROL,217738,217738,217738,OK
+EA1-R1-01,EA1_MODELO_ESTRELLA,Respuesta EA1,producto mas vendido: unidades de Thymus Vulgaris AR-009 = 961,CONTROL,961,961,961,OK
+EA1-R1-02,EA1_MODELO_ESTRELLA,Respuesta EA1,el producto mas vendido por unidades es AR-009 (1 = si),CONTROL,1,1,1,OK
+EA1-R1-03,EA1_MODELO_ESTRELLA,Respuesta EA1,segundo producto por unidades = 455 (Thymus Citriodra),CONTROL,455,455,455,OK
+EA1-R2-01,EA1_MODELO_ESTRELLA,Respuesta EA1,categoria con mas productos = Ornamentales con 154,CONTROL,154,154,154,OK
+EA1-R2-02,EA1_MODELO_ESTRELLA,Respuesta EA1,Ornamentales es la categoria con mas productos (1 = si; Frutales 108 le sigue),CONTROL,1,1,1,OK
+EA1-R3-01,EA1_MODELO_ESTRELLA,Respuesta EA1,importe 2008 = 118.558,CONTROL,118558,118558,118558,OK
+EA1-R3-02,EA1_MODELO_ESTRELLA,Respuesta EA1,importe 2009 = 85.016,CONTROL,85016,85016,85016,OK
+EA1-R3-03,EA1_MODELO_ESTRELLA,Respuesta EA1,importes 2006 + 2007 = 2.227 + 11.937 (Tabla 10),CONTROL,14164,14164,14164,OK
+EA1-R3-04,EA1_MODELO_ESTRELLA,Respuesta EA1,2009 tiene mas pedidos (64) y unidades (5.136) que 2008 (30 y 2.576),CONTROL,1,1,1,OK
+EA1-R3-05,EA1_MODELO_ESTRELLA,Respuesta EA1,"sin pedidos rechazados, 2008 sigue primero con 96.535",CONTROL,96535,96535,96535,OK
+E2-O-01,EA2_ORIGEN_STAGING,Integridad referencial,hallazgo 1: pedidos asociados a un cliente inexistente (cliente 38),DETECCION,5,5,5,DETECTADO
+E2-O-02,EA2_ORIGEN_STAGING,Integridad referencial,hallazgo 2: lineas de detalle de pedidos que no existen (ids 116 a 128),DETECCION,21,21,21,DETECTADO
+E2-O-03,EA2_ORIGEN_STAGING,Integridad referencial,hallazgo 3: lineas de pedidos que pertenecen al cliente inexistente 38,DETECCION,12,12,12,DETECTADO
+E2-O-04,EA2_ORIGEN_STAGING,Integridad referencial,hallazgo 4: pagos de un cliente inexistente,DETECCION,1,1,1,DETECTADO
+E2-O-05,EA2_ORIGEN_STAGING,Unicidad,"hallazgo 5: cliente duplicado (Lasas S.A., ids 5 y 11)",DETECCION,1,1,1,DETECTADO
+E2-O-06,EA2_ORIGEN_STAGING,Consistencia,hallazgo 6: pedidos de clientes validos con estado y fechas incoherentes,DETECCION,21,21,21,DETECTADO
+E2-O-07,EA2_ORIGEN_STAGING,Validez,hallazgo 7 (corregido en el script): producto.Categoria numerica y existente en las 276 filas,CONTROL,0,0,0,OK
+E2-O-08,EA2_ORIGEN_STAGING,Integridad referencial,"detalle -> producto, cliente -> empleado, empleado -> oficina sin huerfanos",CONTROL,0,0,0,OK
+E2-O-09,EA2_ORIGEN_STAGING,Validez,estado de pedido fuera del dominio,CONTROL,0,0,0,OK
+E2-O-10,EA2_ORIGEN_STAGING,Validez,"cantidad <= 0, precio_unidad <= 0 o total de pago <= 0",CONTROL,0,0,0,OK
+E2-O-11,EA2_ORIGEN_STAGING,Unicidad,HALLAZGO numero_linea repetido dentro de un pedido en el origen de EA2 (grupos pedido+linea),HALLAZGO,3,3,3,HALLAZGO CONFIRMADO
+E2-S-01,EA2_ORIGEN_STAGING,Conciliacion,oficina: origen - cargados - rechazados,CONTROL,0,0,0,OK
+E2-S-02,EA2_ORIGEN_STAGING,Conciliacion,empleado: origen - cargados - rechazados,CONTROL,0,0,0,OK
+E2-S-03,EA2_ORIGEN_STAGING,Conciliacion,Categoria_producto: origen - cargados - rechazados,CONTROL,0,0,0,OK
+E2-S-04,EA2_ORIGEN_STAGING,Conciliacion,cliente: 36 - 35 cargados - 1 rechazado,CONTROL,0,0,0,OK
+E2-S-05,EA2_ORIGEN_STAGING,Conciliacion,producto: origen - cargados - rechazados,CONTROL,0,0,0,OK
+E2-S-06,EA2_ORIGEN_STAGING,Conciliacion,pedido: 115 - 110 cargados - 5 rechazados,CONTROL,0,0,0,OK
+E2-S-07,EA2_ORIGEN_STAGING,Conciliacion,detalle_pedido: 318 - 285 cargados - 33 rechazados,CONTROL,0,0,0,OK
+E2-S-08,EA2_ORIGEN_STAGING,Conciliacion,pago: 26 - 25 cargados - 1 rechazado,CONTROL,0,0,0,OK
+E2-S-09,EA2_ORIGEN_STAGING,Conciliacion,ventas de pedidos validos: origen = staging = 206.523 (diferencia),CONTROL,0,0,0,OK
+E2-S-10,EA2_ORIGEN_STAGING,Conciliacion,total de ventas en staging = 206.523,CONTROL,206523,206523,206523,OK
+E2-S-11,EA2_ORIGEN_STAGING,Conciliacion,total de pagos validos en staging = 196.769,CONTROL,196769,196769,196769,OK
+E2-S-12,EA2_ORIGEN_STAGING,Conciliacion,pagos validos: origen = staging (diferencia),CONTROL,0,0,0,OK
+E2-S-13,EA2_ORIGEN_STAGING,Integridad referencial,stg_pedido sin cliente,CONTROL,0,0,0,OK
+E2-S-14,EA2_ORIGEN_STAGING,Integridad referencial,stg_detalle_pedido sin pedido,CONTROL,0,0,0,OK
+E2-S-15,EA2_ORIGEN_STAGING,Integridad referencial,stg_detalle_pedido sin producto,CONTROL,0,0,0,OK
+E2-S-16,EA2_ORIGEN_STAGING,Integridad referencial,stg_pago sin cliente,CONTROL,0,0,0,OK
+E2-S-17,EA2_ORIGEN_STAGING,Integridad referencial,stg_producto sin categoria,CONTROL,0,0,0,OK
+E2-S-18,EA2_ORIGEN_STAGING,Integridad referencial,stg_empleado sin oficina,CONTROL,0,0,0,OK
+E2-S-19,EA2_ORIGEN_STAGING,Trazabilidad,stg_rechazados tiene 40 filas (1 + 12 + 21 + 1 + 5),CONTROL,40,40,40,OK
+E2-S-20,EA2_ORIGEN_STAGING,Trazabilidad,"rechazos por motivo coinciden con la Tabla 6 (cliente 1, detalle 12 + 21, pago 1, pedido 5)",CONTROL,0,0,0,OK
+E2-S-21,EA2_ORIGEN_STAGING,Trazabilidad,claves repetidas en stg_rechazados (mismo registro rechazado dos veces por el mismo motivo),CONTROL,0,0,0,OK
+E2-S-22,EA2_ORIGEN_STAGING,Trazabilidad,"registros rechazados que aun aparecen cargados en staging (cliente 11, pedidos de cliente 38, pago 38)",CONTROL,0,0,0,OK
+E2-S-23,EA2_ORIGEN_STAGING,Consistencia,pedidos cargados con alerta_calidad (Tabla 6: 9 + 5 + 3 + 3 + 1),CONTROL,21,21,21,OK
+E2-S-24,EA2_ORIGEN_STAGING,Consistencia,pedidos cargados sin alerta (Tabla 6),CONTROL,89,89,89,OK
+E2-S-25,EA2_ORIGEN_STAGING,Consistencia,pedido con fechas incoherentes SIN alerta_calidad (ninguno debe escaparse),CONTROL,0,0,0,OK
+E2-S-26,EA2_ORIGEN_STAGING,Consistencia,pedido con alerta_calidad pero sin incoherencia real (falsos positivos),CONTROL,0,0,0,OK
+E2-S-27,EA2_ORIGEN_STAGING,Exactitud,total_linea <> cantidad x precio_unidad,CONTROL,0,0,0,OK
+E2-S-28,EA2_ORIGEN_STAGING,Exactitud,margen_unitario <> precio_venta - precio_proveedor,CONTROL,0,0,0,OK
+E2-S-29,EA2_ORIGEN_STAGING,Unicidad,clientes duplicados en stg_cliente,CONTROL,0,0,0,OK
+E2-S-30,EA2_ORIGEN_STAGING,Completitud,fecha_carga nula en cualquier tabla stg_*,CONTROL,0,0,0,OK
+E2-S-31,EA2_ORIGEN_STAGING,Validez,cantidad o precio no positivos en stg_detalle_pedido,CONTROL,0,0,0,OK
+E2-S-32,EA2_ORIGEN_STAGING,Validez,estado fuera del dominio en stg_pedido,CONTROL,0,0,0,OK
+E2-S-33,EA2_ORIGEN_STAGING,Unicidad,HALLAZGO numero_linea repetido dentro de un pedido en stg_detalle_pedido (no detectado por EA2),CONTROL,0,3,0,CORREGIDO
+ORI-RI-01,EA3_ORIGEN,Integridad referencial,pedido -> cliente: pedidos sin cliente,CONTROL,0,0,0,OK
+ORI-RI-02,EA3_ORIGEN,Integridad referencial,detalle_pedido -> pedido: lineas sin pedido,CONTROL,0,0,0,OK
+ORI-RI-03,EA3_ORIGEN,Integridad referencial,detalle_pedido -> producto: lineas sin producto,CONTROL,0,0,0,OK
+ORI-RI-04,EA3_ORIGEN,Integridad referencial,producto -> categoria: productos sin categoria,CONTROL,0,0,0,OK
+ORI-RI-05,EA3_ORIGEN,Integridad referencial,cliente -> empleado: representante inexistente,CONTROL,0,0,0,OK
+ORI-RI-06,EA3_ORIGEN,Integridad referencial,empleado -> oficina: empleados sin oficina,CONTROL,0,0,0,OK
+ORI-RI-07,EA3_ORIGEN,Integridad referencial,empleado -> jefe: jefe inexistente,CONTROL,0,0,0,OK
+ORI-RI-08,EA3_ORIGEN,Integridad referencial,pago -> cliente: pagos sin cliente,CONTROL,0,0,0,OK
+ORI-UN-01,EA3_ORIGEN,Unicidad,codigo de producto repetido,CONTROL,0,0,0,OK
+ORI-UN-02,EA3_ORIGEN,Unicidad,id_transaccion de pago repetido,CONTROL,0,0,0,OK
+ORI-UN-03,EA3_ORIGEN,Unicidad,codigo de oficina repetido,CONTROL,0,0,0,OK
+ORI-UN-04,EA3_ORIGEN,Unicidad,email de empleado repetido,CONTROL,0,0,0,OK
+ORI-UN-05,EA3_ORIGEN,Unicidad,DQ01 cliente duplicado (mismo nombre + telefono + ciudad),DETECCION,1,1,1,DETECTADO
+ORI-UN-06,EA3_ORIGEN,Unicidad,"DQ02 linea de detalle duplicada exacta (pedido, producto, cantidad, precio, linea)",DETECCION,1,1,1,DETECTADO
+ORI-UN-07,EA3_ORIGEN,Unicidad,mismo producto repetido dentro de un pedido (cualquier cantidad/precio),DETECCION,1,1,1,DETECTADO
+ORI-UN-08,EA3_ORIGEN,Unicidad,HALLAZGO numero_linea repetido o con huecos dentro de un mismo pedido (pedidos afectados),HALLAZGO,14,14,14,HALLAZGO CONFIRMADO
+ORI-CO-01,EA3_ORIGEN,Completitud,"campos obligatorios de cliente vacios (nombre, ciudad, telefono)",CONTROL,0,0,0,OK
+ORI-CO-02,EA3_ORIGEN,Completitud,cliente sin pais ni codigo postal ni representante ni limite de credito,CONTROL,0,0,0,OK
+ORI-CO-03,EA3_ORIGEN,Completitud,"producto sin nombre, proveedor o categoria",CONTROL,0,0,0,OK
+ORI-CO-04,EA3_ORIGEN,Completitud,empleado sin puesto o sin oficina,CONTROL,0,0,0,OK
+ORI-CO-05,EA3_ORIGEN,Completitud,exactamente un empleado sin jefe (el director general),CONTROL,1,1,1,OK
+ORI-CO-06,EA3_ORIGEN,Completitud,DQ09 cliente con region vacia (se reemplaza por 'Sin región'),DETECCION,5,5,5,DETECTADO
+ORI-CO-07,EA3_ORIGEN,Completitud,pedido sin ninguna linea de detalle,OBSERVACION,13,13,13,OBSERVADO
+ORI-CO-08,EA3_ORIGEN,Completitud,categoria sin productos (Herbaceas),OBSERVACION,1,1,1,OBSERVADO
+ORI-CO-09,EA3_ORIGEN,Completitud,cliente que nunca ha hecho un pedido,OBSERVACION,17,17,17,OBSERVADO
+ORI-VA-01,EA3_ORIGEN,Validez,cantidad vendida <= 0,CONTROL,0,0,0,OK
+ORI-VA-02,EA3_ORIGEN,Validez,precio_unidad <= 0,CONTROL,0,0,0,OK
+ORI-VA-03,EA3_ORIGEN,Validez,"precio_venta <= 0, stock negativo o precio_proveedor negativo",CONTROL,0,0,0,OK
+ORI-VA-04,EA3_ORIGEN,Validez,limite_credito negativo,CONTROL,0,0,0,OK
+ORI-VA-05,EA3_ORIGEN,Validez,pago con total <= 0,CONTROL,0,0,0,OK
+ORI-VA-06,EA3_ORIGEN,Validez,"estado de pedido fuera del dominio {Entregado, Pendiente, Rechazado}",CONTROL,0,0,0,OK
+ORI-VA-07,EA3_ORIGEN,Validez,fechas de pedido/esperada/entrega/pago fuera del rango del calendario 2006-2009,CONTROL,0,0,0,OK
+ORI-VA-08,EA3_ORIGEN,Validez,fechas con formato no ISO (AAAA-MM-DD),CONTROL,0,0,0,OK
+ORI-VA-09,EA3_ORIGEN,Validez,email de empleado sin formato usuario@dominio,CONTROL,0,0,0,OK
+ORI-VA-10,EA3_ORIGEN,Validez,"forma de pago fuera del dominio {PayPal, Transferencia, Cheque}",CONTROL,0,0,0,OK
+ORI-VA-11,EA3_ORIGEN,Validez,"DQ08 pais con nombre no estandar en cliente + oficina (Spain, EEUU, USA, France, United Kingdom, Inglaterra)",DETECCION,37,37,37,DETECTADO
+ORI-VA-12,EA3_ORIGEN,Validez,DQ07 caracteres corruptos de codificacion (mojibake) en cliente + producto,DETECCION,3,3,3,DETECTADO
+ORI-VA-13,EA3_ORIGEN,Validez,"DQ13 nombre de producto con caracter de escape sobrante (\"")",DETECCION,15,15,15,DETECTADO
+ORI-VA-14,EA3_ORIGEN,Validez,codigo de producto sin formato LL-nnn (herramientas con codigo numerico),OBSERVACION,4,4,4,OBSERVADO
+ORI-CS-01,EA3_ORIGEN,Consistencia,DQ03 pedido Entregado sin fecha de entrega,DETECCION,3,3,3,DETECTADO
+ORI-CS-02,EA3_ORIGEN,Consistencia,DQ04 fecha_esperada anterior a fecha_pedido,DETECCION,4,4,4,DETECTADO
+ORI-CS-03,EA3_ORIGEN,Consistencia,DQ05 fecha_entrega anterior a fecha_pedido (pedido Entregado),DETECCION,2,2,2,DETECTADO
+ORI-CS-04,EA3_ORIGEN,Consistencia,DQ06 fecha_entrega informada en pedido NO entregado,DETECCION,16,16,16,DETECTADO
+ORI-CS-05,EA3_ORIGEN,Consistencia,pagos registrados a nombre del cliente duplicado (ids 5 y 11; ninguno en el 11),OBSERVACION,1,1,1,OBSERVADO
+ORI-CS-06,EA3_ORIGEN,Consistencia,"DQ10 espacios sobrantes al inicio o final en codigo, nombre o proveedor de producto",DETECCION,47,47,47,DETECTADO
+ORI-CS-07,EA3_ORIGEN,Consistencia,DQ11 cadenas vacias en lugar de NULL (oficina.linea_direccion2 + producto.dimensiones),DETECCION,65,65,65,DETECTADO
+ORI-CS-08,EA3_ORIGEN,Consistencia,DQ09 region no estandar (alias o ciudad en el campo region) en cliente + oficina,DETECCION,12,12,12,DETECTADO
+ORI-CS-09,EA3_ORIGEN,Consistencia,"region con granularidad mezclada en oficina (oficinas con EMEA/APAC, codigo de estado o distrito en region)",OBSERVACION,6,6,6,OBSERVADO
+ORI-RZ-01,EA3_ORIGEN,Razonabilidad,DQ12 precio_unidad < 50% del precio de lista,DETECCION,5,5,5,DETECTADO
+ORI-RZ-02,EA3_ORIGEN,Razonabilidad,producto con precio_proveedor = 0 (costo desconocido: margen 100% artificial),OBSERVACION,10,10,10,OBSERVADO
+ORI-RZ-03,EA3_ORIGEN,Razonabilidad,producto con costo mayor al precio de venta (margen negativo),CONTROL,0,0,0,OK
+ORI-RZ-04,EA3_ORIGEN,Razonabilidad,linea vendida por encima del precio de lista,OBSERVACION,16,16,16,OBSERVADO
+ORI-RZ-05,EA3_ORIGEN,Razonabilidad,entrega con mas de 30 dias de retraso sobre lo esperado,OBSERVACION,3,3,3,OBSERVADO
+ORI-RZ-06,EA3_ORIGEN,Razonabilidad,nombre de producto repetido con codigos distintos (se identifica por codigo),OBSERVACION,41,41,41,OBSERVADO
+ORI-X-01,EA3_ORIGEN,Conciliacion EA1,volumen del origen: 9+31+5+36+276+115+318+26 filas,CONTROL,816,816,816,OK
+ORI-X-02,EA3_ORIGEN,Conciliacion EA3,importe bruto del detalle (suma cantidad x precio) = 217.738,CONTROL,217738,217738,217738,OK
+ORI-X-03,EA3_ORIGEN,Conciliacion EA3,total de pagos = 197.940,CONTROL,197940,197940,197940,OK
+STG-EX-01,EA3_STAGING,Conciliacion,"filas stg_* = filas del origen (8 tablas, diferencias absolutas)",CONTROL,0,0,0,OK
+STG-EX-02,EA3_STAGING,Conciliacion,importe del detalle en stg = origen,CONTROL,0,0,0,OK
+STG-EX-03,EA3_STAGING,Conciliacion,importe de pagos en stg = origen,CONTROL,0,0,0,OK
+STG-EX-04,EA3_STAGING,Fidelidad,filas del origen cuyo contenido difiere en stg_cliente (comparacion campo a campo),CONTROL,0,0,0,OK
+STG-EX-05,EA3_STAGING,Fidelidad,filas del origen cuyo contenido difiere en stg_detalle_pedido,CONTROL,0,0,0,OK
+STG-TR-01,EA3_STAGING,Conciliacion,trf_cliente conserva los 36 ids (35 canonicos + 1 duplicado marcado),CONTROL,36,36,36,OK
+STG-TR-02,EA3_STAGING,Conciliacion,trf_detalle = stg_detalle - lineas duplicadas exactas (318 - 1),CONTROL,317,317,317,OK
+STG-TR-03,EA3_STAGING,Conciliacion,"trf_pedido, trf_producto, trf_empleado, trf_oficina, trf_pago sin perdida de filas (diferencia absoluta)",CONTROL,0,0,0,OK
+STG-TR-04,EA3_STAGING,Conciliacion,importe trf_detalle = origen - linea duplicada eliminada (217.738 - 700),CONTROL,217038,217038,217038,OK
+STG-TR-05,EA3_STAGING,Conciliacion,total trf_pago = origen,CONTROL,197940,197940,197940,OK
+STG-DQ-01,EA3_STAGING,Unicidad,DQ01 clientes canonicos duplicados en trf_cliente (nombre+telefono+ciudad),CONTROL,0,0,0,OK
+STG-DQ-02,EA3_STAGING,Consistencia,DQ01 pedidos o pagos que siguen apuntando a un cliente duplicado (no canonico),CONTROL,0,0,0,OK
+STG-DQ-03,EA3_STAGING,Unicidad,DQ02 lineas duplicadas exactas en trf_detalle,CONTROL,0,0,0,OK
+STG-DQ-04,EA3_STAGING,Consistencia,DQ03/DQ05/DQ06 fecha_entrega informada en pedido no entregado o anterior al pedido en trf_pedido,CONTROL,0,0,0,OK
+STG-DQ-05,EA3_STAGING,Consistencia,pedido con fechas incoherentes que quedo marcado como valido (ind_fechas_validas = 1),CONTROL,0,0,0,OK
+STG-DQ-06,EA3_STAGING,Consistencia,dias_retraso calculado sobre fechas no validas,CONTROL,0,0,0,OK
+STG-DQ-07,EA3_STAGING,Validez,"DQ07 caracteres corruptos (Ã, Â) que sobreviven en trf_cliente / trf_producto",CONTROL,0,0,0,OK
+STG-DQ-08,EA3_STAGING,Validez,"DQ13 nombres de producto con escape sobrante (\"") en trf_producto",CONTROL,0,0,0,OK
+STG-DQ-09,EA3_STAGING,Validez,DQ08 paises fuera del catalogo estandar en trf_cliente / trf_oficina,CONTROL,0,0,0,OK
+STG-DQ-10,EA3_STAGING,Validez,"DQ09 regiones alias (Fuenlabrada, Islas Canarias, Barcelona...) que sobreviven en trf_*",CONTROL,0,0,0,OK
+STG-DQ-11,EA3_STAGING,Completitud,DQ10/DQ11 textos con espacios sobrantes o vacios en trf_producto,CONTROL,0,0,0,OK
+STG-DQ-12,EA3_STAGING,Completitud,"atributos NULL o vacios en trf_cliente (region, pais, contacto, segmento)",CONTROL,0,0,0,OK
+STG-DQ-13,EA3_STAGING,Razonabilidad,DQ12 lineas con precio atipico marcadas en trf_detalle,CONTROL,5,5,5,OK
+STG-DQ-14,EA3_STAGING,Exactitud,importe_venta <> cantidad x precio_unidad en trf_detalle,CONTROL,0,0,0,OK
+STG-DQ-15,EA3_STAGING,Exactitud,"segmento de credito inconsistente con limite_credito (Bajo <10.000, Medio <50.000, Alto)",CONTROL,0,0,0,OK
+STG-DQ-16,EA3_STAGING,Exactitud,"rango de precio inconsistente con precio_venta (Economico <10, Medio <50, Premium)",CONTROL,0,0,0,OK
+STG-RI-01,EA3_STAGING,Integridad referencial,trf_pedido sin cliente canonico,CONTROL,0,0,0,OK
+STG-RI-02,EA3_STAGING,Integridad referencial,trf_detalle sin pedido o sin producto,CONTROL,0,0,0,OK
+STG-RI-03,EA3_STAGING,Integridad referencial,trf_pago sin cliente,CONTROL,0,0,0,OK
+STG-RI-04,EA3_STAGING,Integridad referencial,trf_cliente sin empleado representante en trf_empleado,CONTROL,0,0,0,OK
+STG-DQ-17,EA3_STAGING,Unicidad,HALLAZGO numero_linea repetido dentro de un pedido en trf_detalle (grupos pedido+linea repetidos),CONTROL,0,15,0,CORREGIDO
+DM-VO-01,EA3_DATAMART,Conciliacion,dim_cliente = clientes canonicos (36 - 1 duplicado),CONTROL,35,35,35,OK
+DM-VO-02,EA3_DATAMART,Conciliacion,dim_producto = 276 productos,CONTROL,276,276,276,OK
+DM-VO-03,EA3_DATAMART,Conciliacion,dim_empleado = 31 empleados,CONTROL,31,31,31,OK
+DM-VO-04,EA3_DATAMART,Conciliacion,dim_estado_pedido = 3 estados,CONTROL,3,3,3,OK
+DM-VO-05,EA3_DATAMART,Conciliacion,dim_tiempo = 1.461 dias (2006-2009) + miembro -1,CONTROL,1462,1462,1462,OK
+DM-VO-06,EA3_DATAMART,Conciliacion,fact_ventas = lineas de pedido sin duplicado (318 - 1),CONTROL,317,317,317,OK
+DM-VO-07,EA3_DATAMART,Conciliacion,fact_pagos = 26 pagos del origen,CONTROL,26,26,26,OK
+DM-VO-08,EA3_DATAMART,Conciliacion,pedidos distintos en fact_ventas = pedidos con detalle en el origen (115 - 13),CONTROL,102,102,102,OK
+DM-RI-01,EA3_DATAMART,Integridad referencial,fact_ventas sin dim_tiempo (pedido o entrega),CONTROL,0,0,0,OK
+DM-RI-02,EA3_DATAMART,Integridad referencial,fact_ventas sin dim_cliente,CONTROL,0,0,0,OK
+DM-RI-03,EA3_DATAMART,Integridad referencial,fact_ventas sin dim_producto,CONTROL,0,0,0,OK
+DM-RI-04,EA3_DATAMART,Integridad referencial,fact_ventas sin dim_empleado,CONTROL,0,0,0,OK
+DM-RI-05,EA3_DATAMART,Integridad referencial,fact_ventas sin dim_estado_pedido,CONTROL,0,0,0,OK
+DM-RI-06,EA3_DATAMART,Integridad referencial,fact_pagos sin dim_tiempo o sin dim_cliente,CONTROL,0,0,0,OK
+DM-RI-07,EA3_DATAMART,Integridad referencial,PRAGMA foreign_key_check (todas las FK declaradas),CONTROL,0,0,0,OK
+DM-RI-08,EA3_DATAMART,Integridad referencial,miembros de dimension sin ningun hecho: 129 productos + 16 clientes (sin ventas ni pagos) + 20 empleados sin ventas,OBSERVACION,165,165,165,OBSERVADO
+DM-UN-01,EA3_DATAMART,Unicidad,id_detalle_pedido repetido en fact_ventas (una fila por linea),CONTROL,0,0,0,OK
+DM-UN-02,EA3_DATAMART,Unicidad,id_pago_origen repetido en fact_pagos,CONTROL,0,0,0,OK
+DM-UN-03,EA3_DATAMART,Unicidad,"claves de negocio repetidas en dim_cliente, dim_producto o dim_empleado",CONTROL,0,0,0,OK
+DM-UN-04,EA3_DATAMART,Unicidad,clientes duplicados en dim_cliente (nombre + telefono + ciudad),CONTROL,0,0,0,OK
+DM-UN-05,EA3_DATAMART,Unicidad,codigo_producto repetido en dim_producto,CONTROL,0,0,0,OK
+DM-UN-06,EA3_DATAMART,Unicidad,HALLAZGO numero_linea repetido dentro de un pedido en fact_ventas (grupos pedido+linea repetidos),CONTROL,0,15,0,CORREGIDO
+DM-UN-07,EA3_DATAMART,Unicidad,HALLAZGO numero_linea no consecutivo (1..n) dentro del pedido en fact_ventas (pedidos afectados),CONTROL,0,14,0,CORREGIDO
+DM-ME-01,EA3_DATAMART,Exactitud,importe_venta <> cantidad x precio_unidad,CONTROL,0,0,0,OK
+DM-ME-02,EA3_DATAMART,Exactitud,margen_bruto <> importe_venta - costo_total,CONTROL,0,0,0,OK
+DM-ME-03,EA3_DATAMART,Validez,cantidad o precio_unidad no positivos en fact_ventas,CONTROL,0,0,0,OK
+DM-ME-04,EA3_DATAMART,Validez,total_pago no positivo en fact_pagos,CONTROL,0,0,0,OK
+DM-ME-05,EA3_DATAMART,Conciliacion,importe de ventas del DM = origen 217.738 menos linea duplicada 700,CONTROL,217038,217038,217038,OK
+DM-ME-06,EA3_DATAMART,Conciliacion,pagos del DM = origen,CONTROL,197940,197940,197940,OK
+DM-ME-07,EA3_DATAMART,Conciliacion,unidades vendidas del DM = origen menos duplicado (8.540 - 10),CONTROL,8530,8530,8530,OK
+DM-ME-08,EA3_DATAMART,Aditividad,la suma por anio (dim_tiempo) = total: ningun hecho se pierde al unir la dimension de fecha,CONTROL,0,0,0,OK
+DM-ME-09,EA3_DATAMART,Aditividad,la suma por categoria (dim_producto) = total,CONTROL,0,0,0,OK
+DM-ME-10,EA3_DATAMART,Aditividad,la suma por pais del cliente = total,CONTROL,0,0,0,OK
+DM-ME-11,EA3_DATAMART,Razonabilidad,lineas con precio atipico marcadas (DQ12),CONTROL,5,5,5,OK
+DM-ME-12,EA3_DATAMART,Razonabilidad,impacto de las lineas atipicas en el margen bruto (EA3 informa -45.338),CONTROL,-45338,-45338,-45338,OK
+DM-FE-01,EA3_DATAMART,Consistencia,entrega anterior al pedido en fact_ventas,CONTROL,0,0,0,OK
+DM-FE-02,EA3_DATAMART,Consistencia,entrega informada en pedido no entregado,CONTROL,0,0,0,OK
+DM-FE-03,EA3_DATAMART,Consistencia,retraso calculado con fechas invalidas o sin entrega,CONTROL,0,0,0,OK
+DM-FE-04,EA3_DATAMART,Consistencia,pedidos entregados sin fecha de entrega valida (miembro -1),OBSERVACION,11,11,11,OBSERVADO
+DM-FE-05,EA3_DATAMART,Consistencia,"es_venta_efectiva incoherente con el estado (Rechazado = 0, resto = 1)",CONTROL,0,0,0,OK
+DM-TI-01,EA3_DATAMART,Validez,sk_tiempo <> AAAAMMDD de la fecha,CONTROL,0,0,0,OK
+DM-TI-02,EA3_DATAMART,Completitud,huecos en el calendario (dias consecutivos faltantes),CONTROL,0,0,0,OK
+DM-TI-03,EA3_DATAMART,Validez,dia_semana / nombre_dia / es_fin_semana incoherentes con la fecha,CONTROL,0,0,0,OK
+DM-TI-04,EA3_DATAMART,Validez,miembro -1 ('Sin fecha') presente exactamente una vez,CONTROL,1,1,1,OK
+DM-TI-05,EA3_DATAMART,Validez,anio fuera de 2006-2009 en dim_tiempo (sin contar el miembro -1),CONTROL,0,0,0,OK
+DM-DI-01,EA3_DATAMART,Completitud,"atributos NULL o vacios en dim_producto (nombre, categoria, proveedor, dimensiones)",CONTROL,0,0,0,OK
+DM-DI-02,EA3_DATAMART,Completitud,"atributos NULL o vacios en dim_cliente (nombre, contacto, ciudad, region, pais)",CONTROL,0,0,0,OK
+DM-DI-03,EA3_DATAMART,Completitud,"atributos NULL o vacios en dim_empleado (nombre, puesto, jefe, oficina)",CONTROL,0,0,0,OK
+DM-DI-04,EA3_DATAMART,Validez,paises no estandarizados en dim_cliente / dim_empleado,CONTROL,0,0,0,OK
+DM-DI-05,EA3_DATAMART,Validez,"caracteres corruptos (Ã, Â) o escapes (\) en dim_cliente / dim_producto",CONTROL,0,0,0,OK
+DM-DI-06,EA3_DATAMART,Validez,segmento_credito o rango_precio incoherentes con el valor numerico,CONTROL,0,0,0,OK
+DM-DI-07,EA3_DATAMART,Consistencia,margen_unitario_lista <> precio_venta_lista - precio_proveedor,CONTROL,0,0,0,OK
+DM-DI-08,EA3_DATAMART,Consistencia,exactamente un empleado 'Sin jefe (nivel máximo)',CONTROL,1,1,1,OK
+DM-DI-09,EA3_DATAMART,Consistencia,"region con granularidad mezclada (EMEA, APAC, codigos de estado, distritos) (17 empleados en 6 oficinas + 5 clientes 'Sin región')",OBSERVACION,22,22,22,OBSERVADO
+DM-DI-10,EA3_DATAMART,Razonabilidad,productos con costo 0 (margen 100% artificial) en dim_producto,OBSERVACION,10,10,10,OBSERVADO
+DM-DI-11,EA3_DATAMART,Validez,nombre de cliente que empieza en minuscula (inconsistencia de formato),OBSERVACION,1,1,1,OBSERVADO
+DM-NE-01,EA3_DATAMART,Consistencia,clientes cuyos pagos superan sus ventas efectivas (7 de 18 pagadores; el pago no referencia un pedido),OBSERVACION,7,7,7,OBSERVADO
+EVI-DQ01,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ01: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,1,1,1,OK
+EVI-DQ02,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ02: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,1,1,1,OK
+EVI-DQ03,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ03: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,3,3,3,OK
+EVI-DQ04,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ04: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,4,4,4,OK
+EVI-DQ05,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ05: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,2,2,2,OK
+EVI-DQ06,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ06: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,16,16,16,OK
+EVI-DQ07,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ07: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,3,3,3,OK
+EVI-DQ08,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ08: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,37,37,37,OK
+EVI-DQ09,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ09: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,12,12,12,OK
+EVI-DQ10,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ10: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,47,47,47,OK
+EVI-DQ11,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ11: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,65,65,65,OK
+EVI-DQ12,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ12: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,5,5,5,OK
+EVI-DQ13,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ13: casos registrados por SQL Server en dq_incidencias.csv = casos recalculados en SQLite,CONTROL,15,15,15,OK
+EVI-DQ03-IDS,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ03: los ids de registros afectados coinciden exactamente (diferencia simetrica),CONTROL,0,0,0,OK
+EVI-DQ04-IDS,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ04: los ids de registros afectados coinciden exactamente (diferencia simetrica),CONTROL,0,0,0,OK
+EVI-DQ05-IDS,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ05: los ids de registros afectados coinciden exactamente (diferencia simetrica),CONTROL,0,0,0,OK
+EVI-DQ06-IDS,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ06: los ids de registros afectados coinciden exactamente (diferencia simetrica),CONTROL,0,0,0,OK
+EVI-DQ12-IDS,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,DQ12: los ids de registros afectados coinciden exactamente (diferencia simetrica),CONTROL,0,0,0,OK
+EVI-DQ-TOTAL,EVIDENCIAS_EA3,Evidencia dq_incidencias.csv,total de incidencias registradas por EA3 = 211,CONTROL,211,211,211,OK
+EVI-LOG-01,EVIDENCIAS_EA3,Evidencia etl_log.csv,filas_destino de las 24 conciliaciones del etl_log coinciden con lo recalculado,CONTROL,0,0,0,OK
+EVI-LOG-02,EVIDENCIAS_EA3,Evidencia etl_log.csv,todas las filas del etl_log tienen una regla de recalculo (ninguna sin contrastar),CONTROL,0,0,0,OK
+EVI-LOG-03,EVIDENCIAS_EA3,Evidencia etl_log.csv,etapas del etl_log con resultado distinto de OK,CONTROL,0,0,0,OK
+EVI-VAL-01,EVIDENCIAS_EA3,Evidencia validaciones.csv,17 valores 'obtenido' de validaciones.csv coinciden con lo recalculado,CONTROL,0,0,0,OK
+EVI-VAL-02,EVIDENCIAS_EA3,Evidencia validaciones.csv,controles de validaciones.csv con resultado distinto de OK (de 24),CONTROL,0,0,0,OK
+EVI-VAL-03,EVIDENCIAS_EA3,Evidencia validaciones.csv,controles recalculados que no existen en validaciones.csv (nombres cambiados),CONTROL,0,0,0,OK
+EVI-Q01,EVIDENCIAS_EA3,Evidencia consultas Q*,Q01 producto mas vendido: resultado recalculado = Q01_*.csv,CONTROL,0,0,0,OK
+EVI-Q03,EVIDENCIAS_EA3,Evidencia consultas Q*,Q03 top 10 por importe: resultado recalculado = Q03_*.csv,CONTROL,0,0,0,OK
+EVI-Q05,EVIDENCIAS_EA3,Evidencia consultas Q*,Q05 ventas por categoria (unidades e importe): recalculado = Q05_*.csv,CONTROL,0,0,0,OK
+EVI-Q06,EVIDENCIAS_EA3,Evidencia consultas Q*,Q06 evolucion anual de ventas: recalculado = Q06_*.csv,CONTROL,0,0,0,OK
+EVI-Q08,EVIDENCIAS_EA3,Evidencia consultas Q*,Q08 ventas por pais del cliente: recalculado = Q08_*.csv,CONTROL,0,0,0,OK
+EVI-Q11,EVIDENCIAS_EA3,Evidencia consultas Q*,Q11 ventas por oficina: recalculado = Q11_*.csv,CONTROL,0,0,0,OK
+EVI-Q15,EVIDENCIAS_EA3,Evidencia consultas Q*,Q15 pagos por forma de pago: recalculado = Q15_*.csv,CONTROL,0,0,0,OK

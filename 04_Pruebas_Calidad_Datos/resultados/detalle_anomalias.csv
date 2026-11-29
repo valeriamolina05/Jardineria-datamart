@@ -1,0 +1,71 @@
+﻿prueba,suite,registro_afectado
+E2-O-01,EA2_ORIGEN_STAGING,ID_pedido=96; ID_cliente=38; estado=Entregado; fecha_pedido=2006-05-25
+E2-O-01,EA2_ORIGEN_STAGING,ID_pedido=97; ID_cliente=38; estado=Entregado; fecha_pedido=2007-03-19
+E2-O-01,EA2_ORIGEN_STAGING,ID_pedido=103; ID_cliente=38; estado=Entregado; fecha_pedido=2008-06-28
+E2-O-01,EA2_ORIGEN_STAGING,ID_pedido=104; ID_cliente=38; estado=Rechazado; fecha_pedido=2008-08-25
+E2-O-01,EA2_ORIGEN_STAGING,ID_pedido=115; ID_cliente=38; estado=Rechazado; fecha_pedido=2008-11-10
+E2-O-11,EA2_ORIGEN_STAGING,"ID_pedido=9; numero_linea=2; filas=2; productos=AR-008,FR-69"
+E2-O-11,EA2_ORIGEN_STAGING,"ID_pedido=48; numero_linea=1; filas=2; productos=FR-102,OR-234"
+E2-O-11,EA2_ORIGEN_STAGING,"ID_pedido=48; numero_linea=2; filas=2; productos=FR-103,OR-236"
+ORI-UN-05,EA3_ORIGEN,ID_cliente=11; nombre_cliente=Lasas S.A.; telefono=34916540145; ciudad=Fuenlabrada
+ORI-UN-06,EA3_ORIGEN,ID_detalle_pedido=317; ID_pedido=101; ID_producto=87; cantidad=10; precio_unidad=70
+ORI-UN-08,EA3_ORIGEN,ID_pedido=9; lineas=4; numeros_distintos=3; min_linea=1; max_linea=3
+ORI-UN-08,EA3_ORIGEN,ID_pedido=11; lineas=2; numeros_distintos=2; min_linea=1; max_linea=3
+ORI-UN-08,EA3_ORIGEN,ID_pedido=48; lineas=5; numeros_distintos=3; min_linea=1; max_linea=3
+ORI-UN-08,EA3_ORIGEN,ID_pedido=100; lineas=3; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=101; lineas=4; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=102; lineas=3; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=103; lineas=3; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=104; lineas=3; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=105; lineas=3; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=108; lineas=3; numeros_distintos=2; min_linea=1; max_linea=2
+ORI-UN-08,EA3_ORIGEN,ID_pedido=109; lineas=8; numeros_distintos=7; min_linea=1; max_linea=7
+ORI-UN-08,EA3_ORIGEN,ID_pedido=110; lineas=6; numeros_distintos=3; min_linea=1; max_linea=3
+ORI-UN-08,EA3_ORIGEN,ID_pedido=114; lineas=5; numeros_distintos=4; min_linea=1; max_linea=4
+ORI-UN-08,EA3_ORIGEN,ID_pedido=115; lineas=6; numeros_distintos=5; min_linea=1; max_linea=5
+ORI-VA-12,EA3_ORIGEN,tabla=cliente; id=31; texto=france telecom | FraÃ§ois | 6 place d Alleray 15Ã¨me
+ORI-VA-12,EA3_ORIGEN,tabla=producto; id=32; texto=Rosal bajo 1Âª -En maceta-inicio brotación | Frutales Talavera S.A
+ORI-VA-12,EA3_ORIGEN,tabla=producto; id=168; texto=Wisteria Sinensis INJERTADAS DECÃ“ | Viveros EL OASIS
+ORI-CS-04,EA3_ORIGEN,ID_pedido=18; estado=Rechazado; fecha_pedido=2009-01-09; fecha_esperada=2009-01-09; fecha_entrega=2009-01-09
+ORI-CS-04,EA3_ORIGEN,ID_pedido=26; estado=Rechazado; fecha_pedido=2008-08-01; fecha_esperada=2008-09-01; fecha_entrega=2008-09-01
+ORI-CS-04,EA3_ORIGEN,ID_pedido=28; estado=Rechazado; fecha_pedido=2008-09-04; fecha_esperada=2008-09-30; fecha_entrega=2008-10-04
+ORI-CS-04,EA3_ORIGEN,ID_pedido=36; estado=Pendiente; fecha_pedido=2009-03-06; fecha_esperada=2009-03-07; fecha_entrega=2009-03-09
+ORI-CS-04,EA3_ORIGEN,ID_pedido=37; estado=Rechazado; fecha_pedido=2009-03-09; fecha_esperada=2009-03-10; fecha_entrega=2009-03-13
+ORI-CS-04,EA3_ORIGEN,ID_pedido=40; estado=Pendiente; fecha_pedido=2009-03-25; fecha_esperada=2009-03-26; fecha_entrega=2009-03-28
+ORI-CS-04,EA3_ORIGEN,ID_pedido=41; estado=Pendiente; fecha_pedido=2009-03-26; fecha_esperada=2009-03-27; fecha_entrega=2009-03-30
+ORI-CS-04,EA3_ORIGEN,ID_pedido=43; estado=Rechazado; fecha_pedido=2009-04-03; fecha_esperada=2009-03-04; fecha_entrega=2009-03-05
+ORI-CS-04,EA3_ORIGEN,ID_pedido=90; estado=Pendiente; fecha_pedido=2009-01-15; fecha_esperada=2009-01-20; fecha_entrega=2009-01-24
+ORI-CS-04,EA3_ORIGEN,ID_pedido=93; estado=Pendiente; fecha_pedido=2009-05-13; fecha_esperada=2009-05-15; fecha_entrega=2009-05-20
+ORI-CS-04,EA3_ORIGEN,ID_pedido=99; estado=Pendiente; fecha_pedido=2009-03-05; fecha_esperada=2009-04-06; fecha_entrega=2009-05-07
+ORI-CS-04,EA3_ORIGEN,ID_pedido=100; estado=Rechazado; fecha_pedido=2008-10-28; fecha_esperada=2008-11-09; fecha_entrega=2009-01-09
+ORI-CS-04,EA3_ORIGEN,ID_pedido=102; estado=Pendiente; fecha_pedido=2008-11-29; fecha_esperada=2009-01-26; fecha_entrega=2009-02-27
+ORI-CS-04,EA3_ORIGEN,ID_pedido=110; estado=Pendiente; fecha_pedido=2009-01-15; fecha_esperada=2009-01-20; fecha_entrega=2009-01-24
+ORI-CS-04,EA3_ORIGEN,ID_pedido=113; estado=Pendiente; fecha_pedido=2009-05-13; fecha_esperada=2009-05-15; fecha_entrega=2009-05-20
+ORI-CS-04,EA3_ORIGEN,ID_pedido=115; estado=Rechazado; fecha_pedido=2008-11-10; fecha_esperada=2008-12-10; fecha_entrega=2008-12-29
+ORI-RZ-01,EA3_ORIGEN,ID_detalle_pedido=38; ID_pedido=11; CodigoProducto=OR-247; cantidad=80; precio_unidad=8; precio_lista=462
+ORI-RZ-01,EA3_ORIGEN,ID_detalle_pedido=187; ID_pedido=57; CodigoProducto=FR-94; cantidad=6; precio_unidad=9; precio_lista=32
+ORI-RZ-01,EA3_ORIGEN,ID_detalle_pedido=194; ID_pedido=74; CodigoProducto=OR-247; cantidad=42; precio_unidad=8; precio_lista=462
+ORI-RZ-01,EA3_ORIGEN,ID_detalle_pedido=201; ID_pedido=76; CodigoProducto=FR-94; cantidad=35; precio_unidad=9; precio_lista=32
+ORI-RZ-01,EA3_ORIGEN,ID_detalle_pedido=255; ID_pedido=100; CodigoProducto=FR-94; cantidad=40; precio_unidad=9; precio_lista=32
+DM-UN-06,EA3_DATAMART,"id_pedido=9; numero_linea=2; filas=2; ids_detalle=31,33"
+DM-UN-06,EA3_DATAMART,"id_pedido=48; numero_linea=1; filas=2; ids_detalle=148,150"
+DM-UN-06,EA3_DATAMART,"id_pedido=48; numero_linea=2; filas=2; ids_detalle=149,151"
+DM-UN-06,EA3_DATAMART,"id_pedido=100; numero_linea=1; filas=2; ids_detalle=254,318"
+DM-UN-06,EA3_DATAMART,"id_pedido=101; numero_linea=1; filas=2; ids_detalle=256,312"
+DM-UN-06,EA3_DATAMART,"id_pedido=102; numero_linea=1; filas=2; ids_detalle=259,316"
+DM-UN-06,EA3_DATAMART,"id_pedido=103; numero_linea=1; filas=2; ids_detalle=261,313"
+DM-UN-06,EA3_DATAMART,"id_pedido=104; numero_linea=1; filas=2; ids_detalle=262,314"
+DM-UN-06,EA3_DATAMART,"id_pedido=105; numero_linea=1; filas=2; ids_detalle=265,315"
+DM-UN-06,EA3_DATAMART,"id_pedido=108; numero_linea=1; filas=2; ids_detalle=270,309"
+DM-UN-06,EA3_DATAMART,"id_pedido=109; numero_linea=1; filas=2; ids_detalle=275,310"
+DM-UN-06,EA3_DATAMART,"id_pedido=110; numero_linea=1; filas=3; ids_detalle=280,291,311"
+DM-UN-06,EA3_DATAMART,"id_pedido=110; numero_linea=2; filas=2; ids_detalle=281,292"
+DM-UN-06,EA3_DATAMART,"id_pedido=114; numero_linea=1; filas=2; ids_detalle=287,307"
+DM-UN-06,EA3_DATAMART,"id_pedido=115; numero_linea=1; filas=2; ids_detalle=282,308"
+DM-NE-01,EA3_DATAMART,nombre_cliente=Gerudo Valley; pagado=10926; vendido_efectivo=9486
+DM-NE-01,EA3_DATAMART,nombre_cliente=Tendo Garden; pagado=81849; vendido_efectivo=3100
+DM-NE-01,EA3_DATAMART,nombre_cliente=Lasas S.A.; pagado=23794; vendido_efectivo=11304
+DM-NE-01,EA3_DATAMART,nombre_cliente=Flores Marivi; pagado=12081; vendido_efectivo=1400
+DM-NE-01,EA3_DATAMART,nombre_cliente=Vivero Humanes; pagado=272; vendido_efectivo=31
+DM-NE-01,EA3_DATAMART,nombre_cliente=Jardinerías Matías SL; pagado=18846; vendido_efectivo=7281
+DM-NE-01,EA3_DATAMART,nombre_cliente=Top Campo; pagado=8489; vendido_efectivo=4610
